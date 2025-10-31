@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lookup Panel</title>
+<style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "JetBrains Mono", monospace;
+        background: radial-gradient(circle at center, #020617 0%, #000 100%);
+        color: #b9fbc0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 16px;
+      }
+
+      .wrapper {
+        background: rgba(0, 10, 15, 0.7);
+        border: 1px solid rgba(48, 255, 140, 0.1);
+        border-radius: 14px;
+        box-shadow: 0 0 30px rgba(0, 255, 120, 0.05);
+        width: 100%;
+        max-width: 950px;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      /* Left panel */
+      .left {
+        border-right: 1px solid rgba(48, 255, 140, 0.05);
+        padding-right: 14px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #60ffa0;
+        font-size: 1.5rem;
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        color: #8afaa8;
+        margin-bottom: 4px;
+      }
+
+      input {
+        width: 100%;
+        padding: 9px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(48, 255, 140, 0.15);
+        background: rgba(0, 0, 0, 0.25);
+        color: #ccffd8;
+        font-size: 1rem;
+        outline: none;
+        margin-bottom: 8px;
+        transition: 0.2s ease;
+      }
+
+      input:focus {
+        border-color: #40ff99;
+        box-shadow: 0 0 8px rgba(64, 255, 153, 0.2);
+      }
+
+      button {
+        width: 100%;
+        padding: 9px 0;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #10b981, #059669);
+        color: #02120b;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: 0.15s ease;
+      }
+
+      button:hover {
+        background: #22c55e;
+        transform: scale(1.02);
+      }
+
+      .hint {
+        font-size: 0.8rem;
+        color: #57c589;
+        margin: 4px 0 14px 0;
+      }
+
+      /* Right panel */
+      .right {
+        background: rgba(3, 15, 8, 0.45);
+        border-radius: 10px;
+        padding: 12px;
+        border: 1px solid rgba(48, 255, 140, 0.15);
+        overflow-y: auto;
+        max-height: 85vh;
+      }
+
+      .status {
+        font-size: 0.9rem;
+        color: #a9f5b8;
+        text-align: right;
+        margin-bottom: 10px;
+      }
+
+      .result-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .item {
+        flex: 1 1 calc(50% - 10px);
+        min-width: 270px;
+        background: rgba(5, 40, 20, 0.3);
+        border: 1px solid rgba(48, 255, 140, 0.1);
+        border-radius: 8px;
+        padding: 10px;
+        animation: fadeIn 0.3s ease-in-out;
+        word-break: break-word;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .item-title {
+        font-weight: 700;
+        color: #9fffb5;
+        font-size: 1rem;
+        margin-bottom: 6px;
+      }
+
+      .kv-row {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        padding: 3px 0;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .kv-key {
+        color: #76ffb3;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+      }
+
+      .kv-value {
+        color: #d4ffe1;
+        font-size: 0.85rem;
+        text-align: right;
+        flex: 1;
+        overflow-wrap: anywhere;
+      }
+
+      .empty {
+        text-align: center;
+color: #8dfaa9;
+  font-size: 0.9rem;
+  padding: 20px 0;
+	}
+
+      @media (max-width: 768px) {
+        .wrapper {
+		grid-template-columns: 1fr;
+        }
+        .item {
+		flex: 1 1 100%;
+		min-width: 100%;
+        }
+		}
+
+		@media (max-width: 420px) {
+        .kv-row {
+	  flex-direction: column;
+	  align-items: flex-start;
+	  }
+	  .kv-value {
+		text-align: left;
+        }
+		  }
+		</style>
+	  </head>
+	<body>
+    <div class="wrapper">
+	<!-- Left -->
+	<div class="left">
+	  <h1>🔍 Lookup Panel</h1>
+
+	<label for="phone">Phone Number</label>
+	<input type="text" id="phone" maxlength="10" placeholder="Enter 10-digit number" />
+	<button id="lookupPhone">Lookup Phone</button>
+	<div class="hint">Check phone info quickly</div>
+
+<label for="aadhaar">Aadhaar Number</label>
+        <input type="text" id="aadhaar" maxlength="12" placeholder="Enter 12-digit Aadhaar" />
+        <button id="lookupAadhaar">Validate Aadhaar</button>
+        <div class="hint">Client-side check only</div>
+      </div>
+
+      <!-- Right -->
+      <div class="right">
+        <div class="status">Status: <span id="statusText">idle</span></div>
+        <div id="formattedResult" class="result-container">
+          <div class="empty">Result will appear here…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden elements for your script.js -->
+    <div id="hidden" style="display: none">
+      <div id="phoneResult"></div>
+      <div id="aadhaarResult"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Formatting Logic -->
+    <script>
+      const phoneNode = document.getElementById("phoneResult");
+      const aadNode = document.getElementById("aadhaarResult");
+      const container = document.getElementById("formattedResult");
+      const statusText = document.getElementById("statusText");
+
+      const obs = new MutationObserver(() => render());
+      obs.observe(phoneNode, { childList: true, subtree: true });
+      obs.observe(aadNode, { childList: true, subtree: true });
+
+      function setStatus(msg) {
+        statusText.textContent = msg;
+      }
+
+      function render() {
+        const html = phoneNode.innerText.trim() || aadNode.innerText.trim();
+        if (!html) {
+          container.innerHTML = '<div class="empty">Result will appear here…</div>';
+          return;
+        }
+
+        let json;
+        try {
+          json = JSON.parse(html.slice(html.indexOf("{")));
+        } catch {
+          container.innerHTML = `<div class="empty">${html}</div>`;
+          return;
+        }
+
+        container.innerHTML = "";
+
+        if (Array.isArray(json.data)) {
+          json.data.forEach((d, i) => container.appendChild(makeCard(d, i)));
+        } else if (json.data && typeof json.data === "object") {
+          container.appendChild(makeCard(json.data, 0));
+        } else {
+          container.appendChild(makeCard(json, 0));
+        }
+
+        setStatus("done");
+      }
+
+      function makeCard(data, i) {
+        const card = document.createElement("div");
+        card.className = "item";
+        const title = document.createElement("div");
+title.className = "item-title";
+  title.textContent = data.name || `Record #${i + 1}`;
+card.appendChild(title);
+
+        Object.keys(data).forEach((key) => {
+          const row = document.createElement("div");
+          row.className = "kv-row";
+          const k = document.createElement("div");
+          k.className = "kv-key";
+          k.textContent = key.replace(/_/g, " ");
+          const v = document.createElement("div");
+          v.className = "kv-value";
+          v.textContent =
+            typeof data[key] === "object"
+              ? JSON.stringify(data[key])
+              : data[key];
+          row.appendChild(k);
+          row.appendChild(v);
+          card.appendChild(row);
+        });
+
+        return card;
+      }
+
+      document
+        .getElementById("lookupPhone")
+        .addEventListener("click", () => setStatus("fetching..."));
+      document
+        .getElementById("lookupAadhaar")
+        .addEventListener("click", () => setStatus("validating..."));
+    </script>
+  </body>
+</html>
